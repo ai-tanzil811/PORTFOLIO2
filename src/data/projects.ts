@@ -1,87 +1,116 @@
-export type ProjectCategory = "AI & Bioinformatics" | "Full-Stack & Systems" | "HCI & Open-Source";
+import { links } from "./links";
 
-export type Project = {
+export type ArchiveProject = {
   title: string;
-  category: ProjectCategory;
+  role: string;
+  group: "build" | "research";
   summary: string;
-  metric?: string;
-  metricLabel?: string;
   technologies: string[];
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
   link: string;
   linkLabel: string;
-  liveLink?: string;
-  repositoryLink?: string;
-  wide?: boolean;
 };
 
-export const projects: Project[] = [
+export const moreProjects: ArchiveProject[] = [
   {
-    title: "COHERE: Cross-Cohort Harmonization",
-    category: "AI & Bioinformatics",
-    summary: "Reproducible deep-learning framework for transferring cell-type annotations across seven heterogeneous spatial proteomics cohorts.",
-    metric: "6.06M+",
-    metricLabel: "cells harmonized",
-    technologies: ["Python", "PyTorch", "Spatial Proteomics", "Transformers", "Kaggle T4"],
-    link: "https://github.com/Tabassum-Sumaiya13/transferable-celltype-representation",
-    linkLabel: "View team repository",
-    repositoryLink: "https://github.com/Tabassum-Sumaiya13/transferable-celltype-representation",
-    wide: true,
+    title: "Chest X-ray model comparison",
+    role: "Experiments and model comparison",
+    group: "research",
+    summary:
+      "Compared CNN, Vision Transformer, and medical foundation-model backbones for multi-label thoracic disease classification.",
+    technologies: ["PyTorch", "DenseNet-121", "RAD-DINO", "BioViL-T"],
+    image: {
+      src: "/images/work/chest-xray-distillation.webp",
+      alt: "Chest X-ray knowledge-distillation pipeline with ConvNeXt-Tiny and RAD-DINO teachers, a calibrated student model, and multi-label findings",
+      width: 480,
+      height: 282,
+    },
+    link: links.kaggle,
+    linkLabel: "Kaggle profile",
   },
   {
-    title: "Medical Imaging & Chest X-Ray Classification",
-    category: "AI & Bioinformatics",
-    summary: "Benchmarked multimodal and convolutional architectures for thoracic pathology classification on the NIH ChestX-ray dataset.",
-    metric: "Multi-architecture",
-    metricLabel: "diagnostic pipelines",
-    technologies: ["BioViL-T", "DenseNet-121", "XrViT", "Knowledge Distillation"],
-    link: "https://www.kaggle.com/ashrafulislamtanzil",
-    linkLabel: "View Kaggle",
-    repositoryLink: "https://github.com/ai-tanzil811",
-  },
-  {
-    title: "Project Nirapod",
-    category: "HCI & Open-Source",
-    summary: "Human-centric emergency alert ecosystem with adaptive panic triggers and offline-capable fallback communication.",
-    metric: "Offline-first",
-    metricLabel: "safety design",
-    technologies: ["HCI", "UX Research", "Safety Systems", "Mobile"],
-    link: "https://www.kaggle.com/datasets/ashrafulislamtanzil/nirapod-the-virtual-art-of-actual-safety",
-    linkLabel: "View dataset",
-    liveLink: "https://nirapod-hci.netlify.app/",
-    repositoryLink: "https://github.com/ai-tanzil811/HCI-PROJECT",
-  },
-  {
-    title: "Green AI Decision Support Frameworks",
-    category: "AI & Bioinformatics",
-    summary: "Multi-objective experiments and decision support for energy- and compute-efficient machine learning using PEFT.",
-    metric: "PEFT",
-    metricLabel: "resource-aware ML",
-    technologies: ["Python", "PyTorch", "PEFT", "Research"],
-    link: "https://green-peft.vercel.app/",
-    linkLabel: "Launch live app",
-    liveLink: "https://green-peft.vercel.app/",
-    repositoryLink: "https://github.com/ai-tanzil811/Green-AI-Decision-Support-Frameworks",
+    title: "Nirapod",
+    role: "UX research and prototype contributor",
+    group: "build",
+    summary:
+      "An adaptive emergency-alert concept for stressful, low-connectivity situations, developed through HCI research and interaction prototyping.",
+    technologies: ["HCI", "Figma", "UX research"],
+    image: {
+      src: "/images/work/nirapod-dashboard.webp",
+      alt: "Nirapod safety dashboard showing active shield status, safe-route navigation, safe-haven location, and instant SOS controls",
+      width: 344,
+      height: 765,
+    },
+    link: "https://nirapod-hci.netlify.app/",
+    linkLabel: "Survey portal",
   },
   {
     title: "SecureVoice",
-    category: "Full-Stack & Systems",
-    summary: "Verified crime and incident reporting platform with geolocation, multi-step verification, and administrative case management.",
-    metric: "Full-stack",
-    metricLabel: "case management",
-    technologies: ["Web", "Geolocation", "Verification", "Dashboard"],
+    role: "Database and web contributor",
+    group: "build",
+    summary:
+      "A civic reporting platform with geotagged reports, a Bangladesh incident map, status tracking, and an administrative dashboard.",
+    technologies: ["Node.js", "Express", "MySQL", "Leaflet"],
+    image: {
+      src: "/images/work/securevoice-map.webp",
+      alt: "SecureVoice map of Bangladesh with incident pins and anonymous-report controls",
+      width: 720,
+      height: 360,
+    },
     link: "https://github.com/ai-tanzil811/DBMS-Project-Spring-25",
-    linkLabel: "View repository",
-    repositoryLink: "https://github.com/ai-tanzil811/DBMS-Project-Spring-25",
+    linkLabel: "Repository",
   },
   {
     title: "MediVault",
-    category: "Full-Stack & Systems",
-    summary: "Database-backed dispensary inventory and order-processing system with structured relational schemas and stock tracking.",
-    metric: "Relational",
-    metricLabel: "inventory system",
-    technologies: ["Database", "Inventory", "Ordering", "SQL"],
+    role: "Application and database builder",
+    group: "build",
+    summary:
+      "A pharmacy inventory and ordering system with stock and expiry tracking, reservations, and a normalized relational schema.",
+    technologies: ["MySQL", "JavaScript", "Inventory systems"],
+    image: {
+      src: "/images/work/medivault.webp",
+      alt: "MediVault clinical medication-management landing page with user and administrator entry points",
+      width: 630,
+      height: 352,
+    },
     link: "https://github.com/ai-tanzil811/MediVault",
-    linkLabel: "View repository",
-    repositoryLink: "https://github.com/ai-tanzil811/MediVault",
+    linkLabel: "Repository",
+  },
+  {
+    title: "tanzil: Terminal Portfolio",
+    role: "Creator",
+    group: "build",
+    summary:
+      "An interactive command-line portfolio with mini-games, distributed on PyPI with zero third-party runtime dependencies.",
+    technologies: ["Python", "CLI", "PyPI"],
+    image: {
+      src: "/images/work/terminal-portfolio.webp",
+      alt: "AI Tanzil terminal portfolio showing command-line navigation for about, projects, skills, contact, games, and quit",
+      width: 544,
+      height: 308,
+    },
+    link: "https://pypi.org/project/tanzil/",
+    linkLabel: "PyPI package",
+  },
+  {
+    title: "EarnNLearn",
+    role: "System design and Figma contributor",
+    group: "build",
+    summary:
+      "A campus micro-job marketplace explored through system workflows, database planning, and interface prototypes.",
+    technologies: ["System design", "Figma", "Database modeling"],
+    image: {
+      src: "/images/work/earnnlearn.webp",
+      alt: "EarnNLearn student micro-job platform landing page with the message Earn and Learn, Grow Together",
+      width: 490,
+      height: 341,
+    },
+    link: "https://github.com/pawpaw64/EarnNLearn-System-Design",
+    linkLabel: "Repository",
   },
 ];

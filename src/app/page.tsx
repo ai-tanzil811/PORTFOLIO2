@@ -1,168 +1,285 @@
-"use client";
-
-import { useState } from "react";
-import {
-  ArrowRight,
-  Check,
-  Copy,
-  ExternalLink,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Package,
-} from "lucide-react";
-import { profile } from "@/data/profile";
-import { education } from "@/data/education";
-import { projects, type ProjectCategory } from "@/data/projects";
-import { skillGroups } from "@/data/skills";
+import Link from "next/link";
+import { ProjectVisual } from "@/components/ProjectVisual";
+import { featuredCaseStudies, type CaseStudy } from "@/data/caseStudies";
+import { education, experience, recognition } from "@/data/education";
 import { links } from "@/data/links";
-import { Terminal } from "@/components/Terminal";
+import { profile, proof } from "@/data/profile";
+import { moreProjects, type ArchiveProject } from "@/data/projects";
+import { skillGroups } from "@/data/skills";
 
-export default function Home() {
-  const [filter, setFilter] = useState<"All" | ProjectCategory>("All");
-  const [copied, setCopied] = useState(false);
-  const visibleProjects = filter === "All" ? projects : projects.filter(project => project.category === filter);
+function FeaturedCard({ study }: { study: CaseStudy }) {
+  const roleLine = study.team ? `${study.team}, ${study.role}` : study.role;
 
-  async function copyInstall() {
-    await navigator.clipboard.writeText("pip install tanzil");
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  }
+  return (
+    <article className={`featured-card card-${study.visual}`}>
+      <Link
+        className="card-visual"
+        href={`/work/${study.slug}/`}
+        aria-label={`Read ${study.title} case study`}
+      >
+        <ProjectVisual study={study} />
+      </Link>
+      <div className="card-content">
+        <p className="eyebrow">{study.eyebrow}</p>
+        <h3>
+          <Link href={`/work/${study.slug}/`}>{study.title}</Link>
+        </h3>
+        <p>{study.summary}</p>
+        <span className="role-line">{roleLine}</span>
+        <div className="card-actions">
+          <Link href={`/work/${study.slug}/`}>Read case study</Link>
+          <p className="tech-list">{study.technologies.slice(0, 4).join(", ")}</p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ProjectRows({ projects }: { projects: ArchiveProject[] }) {
+  return (
+    <div className="more-grid">
+      {projects.map((project) => (
+        <article className="more-card" key={project.title}>
+          {project.image && (
+            <img
+              src={project.image.src}
+              alt={project.image.alt}
+              width={project.image.width}
+              height={project.image.height}
+              loading="lazy"
+            />
+          )}
+          <p className="eyebrow">{project.role}</p>
+          <h3>{project.title}</h3>
+          <p>{project.summary}</p>
+          <p className="tech-list">{project.technologies.join(", ")}</p>
+          <a href={project.link} target="_blank" rel="noreferrer">
+            {project.linkLabel}
+          </a>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export default function HomePage() {
+  const buildProjects = moreProjects.filter((project) => project.group === "build");
+  const researchProjects = moreProjects.filter((project) => project.group === "research");
+  const productCaseStudies = featuredCaseStudies.filter(
+    (study) => study.section === "build",
+  );
+  const researchCaseStudies = featuredCaseStudies.filter(
+    (study) => study.section === "research",
+  );
 
   return (
     <main id="main">
-      <section className="hero section-shell">
-        <div>
-          <div className="status-pill"><MapPin size={14} /> Dhaka, Bangladesh · Open to AI/ML &amp; full-stack roles</div>
-          <h1>{profile.name}</h1>
-          <p className="hero-role">{profile.headline}</p>
-          <p className="hero-copy">{profile.bio}</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#research">Explore Research &amp; Projects <ArrowRight size={17} /></a>
-            <a className="button button-secondary" href={links.github} target="_blank" rel="noopener noreferrer">
-              <Github size={17} /> View GitHub <ExternalLink size={14} />
-            </a>
+      <section className="hero section-shell" id="top">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow">{profile.heroEyebrow}</p>
+            <h1>
+              {profile.heroTitleLead}
+              <span>{profile.heroTitleAccent}</span>
+            </h1>
+            <p className="hero-headline">{profile.heroHeadline}</p>
+            <p className="hero-summary">{profile.bio}</p>
+            <div className="hero-actions">
+              <Link className="button primary" href="/#work">
+                Explore my work
+              </Link>
+              <a
+                className="button text-button"
+                href={links.cv}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Read my CV
+              </a>
+            </div>
           </div>
-          <button type="button" className="install-pill" onClick={copyInstall} aria-label="Copy pip install tanzil">
-            <span>$ pip install tanzil</span>
-            {copied ? <Check size={15} /> : <Copy size={15} />}
-          </button>
-          <Terminal />
-          <div className="social-row" aria-label="Social profiles">
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={18} /></a>
-            <a href={links.kaggle} target="_blank" rel="noopener noreferrer" aria-label="Kaggle" className="text-kaggle">K</a>
-            <a href={links.pypi} target="_blank" rel="noopener noreferrer" aria-label="PyPI"><Package size={18} /></a>
-            <a href={links.email} aria-label="Email"><Mail size={18} /></a>
+          <div className="hero-side">
+            <div className="hero-portrait">
+              <img
+                src="/images/profile/portrait.webp"
+                alt="Ashraful Islam Tanzil"
+                width={1500}
+                height={2000}
+              />
+              <span>{profile.locationNote}</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="about" className="section-shell about-grid">
-        <article className="about-card card">
-          <p className="eyebrow">About me</p>
-          <h2>Research depth.<br />Engineering utility.</h2>
-          <p>{profile.about}</p>
-        </article>
-        <article className="metric-card card">
-          <p className="metric">6.06M+</p><p>Cells harmonized</p><span>COHERE · spatial proteomics</span>
-        </article>
-        <article className="metric-card card">
-          <p className="metric">3.60 <small>/ 4.00</small></p><p>CGPA</p><span>Top 3% · 4× merit scholar</span>
-        </article>
-        <article className="metric-card card">
-          <p className="metric">30+</p><p>Public repositories</p><span>GitHub Pull Shark · PyPI author</span>
-        </article>
-        <article className="metric-card card">
-          <p className="metric">2 <small>datasets</small></p><p>1 model · 9 notebooks</p><span>Kaggle contributor</span>
-        </article>
-      </section>
-
-      <section id="research" className="section-shell section-space">
-        <div className="section-heading">
-          <div><p className="eyebrow">Selected work</p><h2>Research &amp; engineering</h2></div>
-          <div className="filters" role="group" aria-label="Filter projects">
-            {(["All", "AI & Bioinformatics", "Full-Stack & Systems", "HCI & Open-Source"] as const).map(item => (
-              <button key={item} type="button" className={filter === item ? "active" : ""} onClick={() => setFilter(item)}>{item}</button>
-            ))}
-          </div>
+      <section
+        className="intro-section section-shell"
+        aria-label="Introduction and career highlights"
+      >
+        <div className="intro-statement">
+          <p className="eyebrow">What I bring</p>
+          <p>{profile.introStatement}</p>
         </div>
-        <div className="project-grid">
-          {visibleProjects.map((project, index) => (
-            <article key={project.title} className={`project-card card ${project.wide ? "project-wide" : ""}`}>
-              <div className="project-top">
-                <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
-                <span className="project-category">{project.category}</span>
-              </div>
-              {project.metric && (
-                <div className="project-metric"><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
-              )}
-              <h3>{project.title}</h3>
-              <p>{project.summary}</p>
-              <div className="tech-row">{project.technologies.map(tech => <span key={tech}>{tech}</span>)}</div>
-              <div className="project-links">
-                <a className="project-link" href={project.link} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ArrowRight size={15} /></a>
-                {project.liveLink && project.liveLink !== project.link && (
-                  <a className="project-link" href={project.liveLink} target="_blank" rel="noopener noreferrer">Live app <ArrowRight size={15} /></a>
-                )}
-                {project.repositoryLink && project.repositoryLink !== project.link && (
-                  <a className="project-link" href={project.repositoryLink} target="_blank" rel="noopener noreferrer">Source code <ArrowRight size={15} /></a>
-                )}
-              </div>
-            </article>
+        <div className="proof-list">
+          {proof.map((item) => (
+            <div key={item.label}>
+              <strong>{item.value}</strong>
+              <p>
+                {item.label}
+                <small>{item.detail}</small>
+              </p>
+            </div>
           ))}
         </div>
       </section>
 
-      <section id="skills" className="section-shell section-space">
-        <div className="section-heading"><div><p className="eyebrow">Technical matrix</p><h2>Tools I work with</h2></div></div>
+      <section className="skills-section section-shell" id="skills">
+        <header className="section-header compact">
+          <div>
+            <p className="eyebrow">Technical skills</p>
+            <h2>What I work with.</h2>
+          </div>
+        </header>
         <div className="skills-grid">
-          {skillGroups.map((group, index) => (
-            <article className="skill-card card" key={group.title}>
-              <p className="skill-number">0{index + 1}</p>
+          {skillGroups.map((group) => (
+            <article key={group.title}>
               <h3>{group.title}</h3>
-              <div>{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
+              <p>{group.skills.join(", ")}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section id="experience" className="section-shell section-space experience-grid">
-        <div>
-          <p className="eyebrow">Education</p>
-          <h2 className="section-title">Academic foundation</h2>
-          <div className="timeline">
-            {education.map(item => (
-              <article key={item.institution} className="timeline-card card">
-                <span>{item.period}</span><h3>{item.institution}</h3><p>{item.credential}</p><strong>{item.detail}</strong>
-              </article>
-            ))}
+      <section className="work-section" id="work">
+        <div className="section-shell">
+          <div className="portfolio-group">
+            <header className="section-header">
+              <div>
+                <p className="eyebrow">Projects</p>
+                <h2>
+                  Systems I&apos;ve
+                  <br />
+                  designed and built.
+                </h2>
+              </div>
+              <p>
+                Product, software, and embedded-system work, from a wearable
+                prototype to civic and healthcare platforms.
+              </p>
+            </header>
+            <div className="featured-list single-feature">
+              {productCaseStudies.map((study) => (
+                <FeaturedCard study={study} key={study.slug} />
+              ))}
+            </div>
+            <div className="archive-heading">
+              <p className="eyebrow">Project archive</p>
+              <span>Selected software, product, and system-design work</span>
+            </div>
+            <ProjectRows projects={buildProjects} />
           </div>
-        </div>
-        <div>
-          <p className="eyebrow">Professional experience</p>
-          <h2 className="section-title">Leadership &amp; operations</h2>
-          <div className="experience-stack">
-            <article className="card experience-card">
-              <span>UIU · Leadership</span><h3>Vice President, Public Relations &amp; Communication</h3>
-              <p>Managed external communications and social media outreach, supporting technical fests and workshops through stronger community engagement.</p>
-            </article>
-            <article className="card experience-card">
-              <span>Overseas · B2C Services</span><h3>International Sales Executive</h3>
-              <p>Executed outbound sales and customer engagement campaigns for a U.S.-based HVAC and air duct maintenance provider.</p>
-            </article>
+
+          <div className="portfolio-group research-group" id="research">
+            <header className="section-header">
+              <div>
+                <p className="eyebrow">Research</p>
+                <h2>
+                  Questions I&apos;m
+                  <br />
+                  working through.
+                </h2>
+              </div>
+              <p>
+                Research across Green AI, spatial proteomics, multimodal
+                reliability, medical imaging, and defensive security.
+              </p>
+            </header>
+            <div className="featured-list">
+              {researchCaseStudies.map((study) => (
+                <FeaturedCard study={study} key={study.slug} />
+              ))}
+            </div>
+            <div className="archive-heading">
+              <p className="eyebrow">Additional research</p>
+              <span>Medical imaging and model comparison</span>
+            </div>
+            <ProjectRows projects={researchProjects} />
           </div>
         </div>
       </section>
 
-      <section id="awards" className="section-shell section-space">
-        <div className="section-heading"><div><p className="eyebrow">Recognition</p><h2>Scholarships &amp; awards</h2></div></div>
-        <div className="awards-grid">
-          <article className="card award-card"><span>01</span><h3>4× UIU Merit Scholarships</h3><p>50% and 25% tuition waivers for ranking within the Top 3% of academic performers.</p></article>
-          <article className="card award-card"><span>02</span><h3>JSC General Board Scholarship</h3><p>Education Board General Scholarship for academic distinction in JSC 2015.</p></article>
-          <article className="card award-card"><span>03</span><h3>Science Fair &amp; Presentations</h3><p>Recognized at the SAGCSC Science Fair and 35th Intra GSC Scientist Mania.</p></article>
-          <article className="card award-card"><span>04</span><h3>Open-Source Recognition</h3><p>PyPI author, Kaggle contributor, GitHub Developer Program member, Pull Shark achievement.</p></article>
+      <section className="credentials-section section-shell" id="education">
+        <div className="credential-column">
+          <p className="eyebrow">Education</p>
+          {education.map((item) => (
+            <article key={item.institution}>
+              <span>{item.period}</span>
+              <h3>{item.institution}</h3>
+              <p>{item.credential}</p>
+              <strong>{item.detail}</strong>
+            </article>
+          ))}
+        </div>
+        <div className="credential-column">
+          <p className="eyebrow">Honours &amp; recognition</p>
+          {recognition.map((item) => (
+            <article key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-section section-shell" id="about">
+        <div className="about-heading">
+          <p className="eyebrow">Beyond the CV</p>
+          <h2>
+            Curious about hard problems. Serious about making the answer useful.
+          </h2>
+        </div>
+        <div className="about-content">
+          <div className="about-portrait">
+            <img
+              src="/images/profile/portrait.webp"
+              alt="Ashraful Islam Tanzil at United International University"
+              width={1500}
+              height={2000}
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p>{profile.about}</p>
+            <p>{profile.aboutMethod}</p>
+            <div className="principles">
+              {profile.principles.map((principle) => (
+                <span key={principle}>{principle}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="experience-section section-shell" id="experience">
+        <div>
+          <p className="eyebrow">Additional experience</p>
+          <h2>
+            Research &amp;
+            <br />
+            community.
+          </h2>
+        </div>
+        <div className="timeline">
+          {experience.map((item) => (
+            <article key={`${item.role}-${item.period}`}>
+              <span>{item.period}</span>
+              <div>
+                <h3>{item.role}</h3>
+                <strong>{item.organization}</strong>
+                <p>{item.summary}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
     </main>

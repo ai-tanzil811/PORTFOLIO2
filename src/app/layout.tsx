@@ -1,52 +1,116 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { DM_Mono, Manrope, Syne } from "next/font/google";
 import { Header, Footer } from "@/components/Shell";
+import { links } from "@/data/links";
 import "./globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#081421",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aitanzil.me/"),
-  title: "Ashraful Islam Tanzil — AI & Data Science Researcher",
-  description: "Ashraful Islam Tanzil — AI & Data Science researcher working across machine learning, Green AI, spatial proteomics, medical imaging, and cybersecurity.",
-  keywords: "Ashraful Islam Tanzil, Tanzil, ai-tanzil811, AI Researcher, Data Science, GreenPEFT, Machine Learning",
+  title: "Ashraful Islam Tanzil — AI/ML & Full-Stack Developer",
+  description:
+    "AI/ML engineer and full-stack developer building energy-aware LLM tooling, biomedical representation pipelines, edge TinyML systems, and web products.",
+  keywords:
+    "Ashraful Islam Tanzil, Tanzil, ai-tanzil811, AI/ML Engineer, Full-Stack Developer, GreenPEFT, COHERE, Machine Learning",
   authors: [{ name: "Ashraful Islam Tanzil" }],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    title: "Ashraful Islam Tanzil — AI & Data Science Researcher",
-    description: "Ashraful Islam Tanzil — AI & Data Science researcher working across machine learning, Green AI, spatial proteomics, medical imaging, and cybersecurity.",
+    title: "Ashraful Islam Tanzil — AI/ML & Full-Stack Developer",
+    description:
+      "AI/ML engineer and full-stack developer building energy-aware LLM tooling, biomedical representation pipelines, edge TinyML systems, and web products.",
     url: "https://aitanzil.me/",
     siteName: "Ashraful Islam Tanzil",
+    images: [
+      {
+        url: "/images/og-default.png",
+        width: 1200,
+        height: 630,
+        alt: "Ashraful Islam Tanzil — AI/ML & Full-Stack Developer",
+      },
+    ],
   },
-  icons: { icon: "/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+  },
   twitter: {
     card: "summary_large_image",
-    title: "Ashraful Islam Tanzil — AI & Data Science Researcher",
-    description: "Ashraful Islam Tanzil — AI & Data Science researcher working across machine learning, Green AI, spatial proteomics, medical imaging, and cybersecurity.",
+    title: "Ashraful Islam Tanzil — AI/ML & Full-Stack Developer",
+    description:
+      "AI/ML engineer and full-stack developer building energy-aware LLM tooling, biomedical representation pipelines, edge TinyML systems, and web products.",
+    images: ["/images/og-default.png"],
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"){document.documentElement.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}}())`,
-          }}
-        />
-      </head>
-      <body className="font-sans antialiased">
-        <a className="skip-link" href="#main">Skip to content</a>
+    <html
+      lang="en"
+      className={`${manrope.variable} ${syne.variable} ${dmMono.variable}`}
+    >
+      <body className="antialiased">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <noscript>
           <nav>
-            <h1>Ashraful Islam Tanzil</h1>
-            <p>AI and Data Science researcher and software engineer working across efficient deep learning, spatial proteomics, medical imaging, open-source tools, and full-stack systems.</p>
+            <p>Ashraful Islam Tanzil — AI/ML and Full-Stack Developer.</p>
             <ul>
-              <li><a href="https://aitanzil.me/work/greenpeft/">GreenPEFT</a></li>
-              <li><a href="https://aitanzil.me/work/cohere/">COHERE</a></li>
-              <li><a href="https://github.com/ai-tanzil811">GitHub</a></li>
-              <li><a href="https://huggingface.co/ai-tanzil">Hugging Face</a></li>
-              <li><a href="https://pypi.org/user/aitanzil/">PyPI</a></li>
-              <li><a href="https://www.kaggle.com/ashrafulislamtanzil">Kaggle</a></li>
+              <li>
+                <a href="https://aitanzil.me/work/greenpeft/">GreenPEFT</a>
+              </li>
+              <li>
+                <a href="https://aitanzil.me/work/cohere/">COHERE</a>
+              </li>
+              <li>
+                <a href="https://aitanzil.me/work/vlm-hallucination/">
+                  Frequency-Aware VLM Reliability
+                </a>
+              </li>
+              <li>
+                <a href="https://aitanzil.me/work/fall-detection-wearable/">
+                  TinyML Fall-Detection Wearable
+                </a>
+              </li>
+              <li>
+                <a href={links.github}>GitHub</a>
+              </li>
+              <li>
+                <a href={links.huggingFace}>Hugging Face</a>
+              </li>
+              <li>
+                <a href={links.pypi}>PyPI</a>
+              </li>
+              <li>
+                <a href={links.kaggle}>Kaggle</a>
+              </li>
             </ul>
           </nav>
         </noscript>
@@ -59,18 +123,20 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              "name": "Ashraful Islam Tanzil",
-              "alternateName": ["Tanzil", "ai-tanzil811", "aitanzil"],
-              "url": "https://aitanzil.me/",
-              "jobTitle": "AI & Data Science Researcher",
-              "description": "AI & Data Science Researcher focused on efficient deep learning, GreenPEFT, and open-source ML tools.",
-              "sameAs": [
-                "https://github.com/ai-tanzil811",
-                "https://huggingface.co/ai-tanzil",
-                "https://pypi.org/user/aitanzil/",
-                "https://www.kaggle.com/ashrafulislamtanzil",
-                "https://www.linkedin.com/in/ai-tanzil/",
-                "https://x.com/ai_tanzil",
+              name: "Ashraful Islam Tanzil",
+              alternateName: ["Tanzil", "ai-tanzil811", "aitanzil"],
+              url: "https://aitanzil.me/",
+              jobTitle: "AI/ML & Full-Stack Developer",
+              description:
+                "AI/ML engineer and full-stack developer building energy-aware LLM tooling, biomedical representation pipelines, edge TinyML systems, and web products.",
+              sameAs: [
+                links.github,
+                links.huggingFace,
+                links.pypi,
+                links.kaggle,
+                links.linkedin,
+                links.x,
+                links.figma,
               ],
             }),
           }}

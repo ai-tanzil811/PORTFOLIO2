@@ -1,6 +1,43 @@
 export const skillGroups = [
-  { title: "Languages", skills: ["Python", "JavaScript", "C", "C++", "Java", "PHP", "HTML5", "CSS3", "SQL"] },
-  { title: "AI, ML & Bioinformatics", skills: ["PyTorch", "Convolutional Neural Networks", "Vision Transformers", "BioViL-T", "DenseNet-121", "Knowledge Distillation", "Spatial Proteomics & Transcriptomics", "Hugging Face Transformers", "PEFT"] },
-  { title: "Web, Mobile & Databases", skills: ["React", "Node.js", "Express", "Laravel", "Flutter", "REST APIs", "MySQL", "Firebase", "SQLite", "Redis"] },
-  { title: "Tools & Environments", skills: ["Git", "GitHub", "UML System Design", "Kaggle", "Google Colab", "VS Code", "npm", "LaTeX / TikZ"] },
+  {
+    title: "Languages",
+    skills: ["Python", "TypeScript", "JavaScript", "SQL", "C / C++", "Java", "Bash"],
+  },
+  {
+    title: "ML & Research",
+    skills: [
+      "PyTorch",
+      "Hugging Face",
+      "PEFT",
+      "scikit-learn",
+      "Vision Transformers",
+      "Knowledge Distillation",
+      "Scanpy / AnnData",
+      "Pareto modeling",
+    ],
+  },
+  {
+    title: "Systems & Web",
+    skills: [
+      "Next.js",
+      "React",
+      "Node.js / Express",
+      "REST APIs",
+      "MySQL",
+      "Firebase",
+      "ESP32 + TinyML",
+      "Wazuh SIEM",
+    ],
+  },
+  {
+    title: "Tools",
+    skills: [
+      "Git & GitHub Actions",
+      "Kaggle / Colab",
+      "Vercel",
+      "PyPI packaging",
+      "Figma",
+      "LaTeX / TikZ",
+    ],
+  },
 ];

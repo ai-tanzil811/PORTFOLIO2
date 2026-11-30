@@ -3,8 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run cv && next build",
-    "cv": "tsx scripts/generate-cv.ts",
+    "build": "next build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "check:links": "node scripts/check-links.mjs",
@@ -24,7 +23,6 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22.10.5",
-    "@types/pdfkit": "^0.13.7",
     "@types/react": "^19.0.3",
     "@types/react-dom": "^19.0.2",
     "@vitejs/plugin-react": "^6.3.0",
@@ -33,10 +31,8 @@
     "eslint-config-next": "^15.1.4",
     "jsdom": "^31.0.1",
     "lighthouse": "^13.6.0",
-    "pdfkit": "^0.16.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
-    "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^5.1.1"
   }

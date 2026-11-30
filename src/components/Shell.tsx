@@ -1,83 +1,107 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { Check, Copy, Menu, X } from "lucide-react";
-import { ThemeToggle } from "./ThemeToggle";
-import { withBase } from "@/lib/paths";
 import { links } from "@/data/links";
+import { profile } from "@/data/profile";
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const nav = [
-    ["About", "#about"],
-    ["Research", "#research"],
-    ["Skills", "#skills"],
-    ["Experience", "#experience"],
-    ["Contact", "#contact"],
-  ];
+
+  const navLinks = [
+    ["Skills", "/#skills"],
+    ["Projects", "/#work"],
+    ["Research", "/#research"],
+    ["Education", "/#education"],
+    ["About", "/#about"],
+  ] as const;
 
   return (
-    <header className="site-nav">
-      <div className="nav-inner">
-        <a href={withBase("/")} className="monogram" aria-label="Ashraful Islam Tanzil home">AIT<span>.</span></a>
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {nav.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
+    <header className="site-header">
+      <div className="nav-shell">
+        <Link className="monogram" href="/" aria-label="Ashraful Islam Tanzil home">
+          AIT<span>.</span>
+        </Link>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls="primary-nav"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span>{open ? "Close" : "Menu"}</span>
+        </button>
+        <nav
+          id="primary-nav"
+          className={open ? "is-open" : ""}
+          aria-label="Primary navigation"
+        >
+          {navLinks.map(([label, href]) => (
+            <Link key={label} href={href} onClick={() => setOpen(false)}>
+              {label}
+            </Link>
+          ))}
+          <a
+            href={links.cv}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setOpen(false)}
+          >
+            CV
+          </a>
+          <Link href="/#contact" onClick={() => setOpen(false)}>
+            Contact
+          </Link>
         </nav>
-        <div className="nav-actions">
-          <ThemeToggle />
-          <button type="button" className="menu-button" aria-expanded={open} aria-controls="mobile-nav" aria-label="Toggle navigation" onClick={() => setOpen(value => !value)}>
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
       </div>
-      {open && (
-        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">
-          {nav.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        </nav>
-      )}
     </header>
   );
 }
 
 export function Footer() {
-  const [copied, setCopied] = useState(false);
-  async function copyEmail() {
-    await navigator.clipboard.writeText(links.emailAddress);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  }
+  const socialLinks = [
+    ["LinkedIn", links.linkedin],
+    ["GitHub", links.github],
+    ["Hugging Face", links.huggingFace],
+    ["Kaggle", links.kaggle],
+    ["PyPI", links.pypi],
+    ["Figma", links.figma],
+  ] as const;
+
   return (
-    <footer id="contact" className="footer-section">
-      <div className="footer-card">
-        <div>
-          <p className="eyebrow">Contact</p>
-          <h2>Let&apos;s build something measurable.</h2>
+    <footer id="contact">
+      <div className="footer-shell">
+        <p className="eyebrow">Availability</p>
+        <div className="footer-title">
+          <h2>{profile.availability}</h2>
+          <p className="footer-availability">{profile.availabilityDetail}</p>
         </div>
-        <div className="footer-action">
-          <button type="button" className="email-link copy-email" onClick={copyEmail}>
-            {links.emailAddress}
-            {copied ? <Check size={16} /> : <Copy size={16} />}
-          </button>
-          <div className="footer-socials">
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href={links.kaggle} target="_blank" rel="noopener noreferrer">Kaggle</a>
-            <a href={links.pypi} target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a className="email" href={links.email}>
+          {links.emailLabel}
+        </a>
+        <div className="footer-bottom">
+          <span>© 2026 Ashraful Islam Tanzil</span>
+          <div className="footer-links">
+            {socialLinks.map(([label, url]) => (
+              <a key={label} href={url} target="_blank" rel="noreferrer">
+                {label}
+              </a>
+            ))}
+          </div>
+          <div className="footer-meta">
+            <a
+              href="https://www.cloudflare.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Protected and accelerated by Cloudflare"
+              className="cloudflare-status"
+            >
+              <span className="cloudflare-status-dot" aria-hidden="true" />
+              <span>Protected by Cloudflare</span>
+            </a>
+            <Link href="/#top">Back to top</Link>
           </div>
         </div>
-      </div>
-      <div className="copyright">
-        <span>© {new Date().getFullYear()} Ashraful Islam Tanzil</span>
-        <a
-          href="https://www.cloudflare.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Protected and accelerated by Cloudflare"
-          className="cloudflare-status"
-        >
-          <span className="cloudflare-status-dot" aria-hidden="true"></span>
-          <span>Protected by Cloudflare</span>
-        </a>
       </div>
     </footer>
   );

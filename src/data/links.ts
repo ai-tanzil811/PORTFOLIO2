@@ -1,13 +1,13 @@
 export const links = {
   email: "mailto:ahmedtanzil174@gmail.com",
   emailAddress: "ahmedtanzil174@gmail.com",
-  universityEmail: "atanzil223028@bscse.uiu.ac.bd",
+  emailLabel: "ahmedtanzil174@gmail.com",
+  cv: "/cv.pdf",
   github: "https://github.com/ai-tanzil811",
   linkedin: "https://www.linkedin.com/in/ai-tanzil/",
   x: "https://x.com/ai_tanzil",
   huggingFace: "https://huggingface.co/ai-tanzil",
-  kaggle: "https://kaggle.com/ashrafulislamtanzil",
+  kaggle: "https://www.kaggle.com/ashrafulislamtanzil",
   pypi: "https://pypi.org/user/aitanzil/",
-  figma: "https://figma.com/@aitanzil",
-  portfolio: "https://aitanzil.me/",
+  figma: "https://www.figma.com/@aitanzil",
 };

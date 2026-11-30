@@ -7,8 +7,13 @@ const compat = new FlatCompat({
 });
 
 const config = [
-  { ignores: [".next/**", "_next/**", "out/**", "node_modules/**", "public/**", "404/**", "work/**", "cv/**", "next-env.d.ts"] },
+  { ignores: [".next/**", "out/**", "node_modules/**", "public/**", "next-env.d.ts"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    rules: {
+      "@next/next/no-img-element": "off",
+    },
+  },
 ];
 
 export default config;

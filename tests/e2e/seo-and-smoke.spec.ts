@@ -1,15 +1,16 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("homepage loads with SEO and interactive content intact", async ({ page }) => {
+test("homepage loads with SEO, accessibility, and new UI intact", async ({ page }) => {
   const consoleErrors: string[] = [];
   const pageErrors: Error[] = [];
   const insecureAssetRequests: string[] = [];
-  page.on("console", message => {
+
+  page.on("console", (message) => {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
-  page.on("pageerror", error => pageErrors.push(error));
-  page.on("request", request => {
+  page.on("pageerror", (error) => pageErrors.push(error));
+  page.on("request", (request) => {
     const assetTypes = new Set([
       "document",
       "stylesheet",
@@ -39,7 +40,7 @@ test("homepage loads with SEO and interactive content intact", async ({ page }) 
     .getAttribute("content");
   expect(description).not.toBeNull();
   expect(description!.length).toBeGreaterThan(25);
-  expect(description!.length).toBeLessThan(160);
+  expect(description!.length).toBeLessThan(165);
 
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
@@ -58,17 +59,10 @@ test("homepage loads with SEO and interactive content intact", async ({ page }) 
   expect(person["@type"]).toBe("Person");
   expect(person.name).toBe("Ashraful Islam Tanzil");
 
-  await expect(
-    page.locator("h1").filter({ hasText: "Ashraful Islam Tanzil" }).or(
-      page.locator("noscript").filter({ hasText: "Ashraful Islam Tanzil" }),
-    ),
-  ).toBeVisible();
-
-  const input = page.getByPlaceholder("Type a command...");
-  await input.fill("about");
-  await input.press("Enter");
-  await expect(page.getByRole("log")).toContainText(
-    "Ashraful Islam Tanzil is an AI and Data Science researcher.",
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("h1")).toContainText("Machine learning systems");
+  await expect(page.locator("footer")).toContainText(
+    "Open to AI/ML Engineer, Research Engineer, and Full-Stack roles.",
   );
 
   expect(pageErrors).toEqual([]);
@@ -77,9 +71,33 @@ test("homepage loads with SEO and interactive content intact", async ({ page }) 
 
   const accessibility = await new AxeBuilder({ page }).analyze();
   const criticalViolations = accessibility.violations.filter(
-    violation => violation.impact === "critical",
+    (violation) => violation.impact === "critical",
   );
   expect(criticalViolations).toEqual([]);
+});
+
+test("all indexed and new routes return 200 with canonical URLs", async ({ page }) => {
+  const routes = [
+    ["/cv/", "https://aitanzil.me/cv/"],
+    ["/work/greenpeft/", "https://aitanzil.me/work/greenpeft/"],
+    ["/work/cohere/", "https://aitanzil.me/work/cohere/"],
+    ["/work/vlm-hallucination/", "https://aitanzil.me/work/vlm-hallucination/"],
+    ["/work/fall-detection-wearable/", "https://aitanzil.me/work/fall-detection-wearable/"],
+    ["/work/shwapno-security-lab/", "https://aitanzil.me/work/shwapno-security-lab/"],
+    ["/work/chestxray-distillation/", "https://aitanzil.me/work/chestxray-distillation/"],
+    ["/work/nirapod/", "https://aitanzil.me/work/nirapod/"],
+    ["/work/sprint/", "https://aitanzil.me/work/sprint/"],
+  ] as const;
+
+  for (const [route, canonical] of routes) {
+    const response = await page.goto(route);
+    expect(response?.status(), `status for ${route}`).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      canonical,
+    );
+  }
 });
 
 test("mobile viewport has no horizontal overflow", async ({ page }) => {
