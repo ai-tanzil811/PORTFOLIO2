@@ -1,29 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Manrope, Syne } from "next/font/google";
 import { Header, Footer } from "@/components/Shell";
 import { links } from "@/data/links";
 import "./globals.css";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm-mono",
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   themeColor: "#081421",
@@ -71,10 +49,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${syne.variable} ${dmMono.variable}`}
-    >
+    <html lang="en">
       <body className="antialiased">
         <a className="skip-link" href="#main">
           Skip to content
