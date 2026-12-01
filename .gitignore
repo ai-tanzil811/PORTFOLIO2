@@ -1,9 +1,8 @@
 node_modules/
 .next/
-out/
+/out/
 .wrangler/
-.dev.vars
-.dev.vars.*
+.dev.vars*
 !.dev.vars.example
 *.log
 .env*

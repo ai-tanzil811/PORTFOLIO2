@@ -1,6 +1,6 @@
 # Ashraful Islam Tanzil Portfolio
 
-Portfolio website for Ashraful Islam Tanzil, built with Next.js 15 and exported as static files (`./out`) for Cloudflare Workers Static Assets and GitHub Pages.
+Portfolio website for Ashraful Islam Tanzil, built with Next.js 15 and exported as static files (`./out`) for Cloudflare Workers Static Assets.
 
 - Live site: https://aitanzil.me
 - Repository: https://github.com/ai-tanzil811/PORTFOLIO2
@@ -15,7 +15,7 @@ The site is configured as a fully static Next.js export in [next.config.ts](./ne
 - `trailingSlash: true`
 - `images: { unoptimized: true }`
 - Static output written to `out/`
-- Custom domain declared by `CNAME` and `public/CNAME` (`aitanzil.me`)
+- Custom domains: `aitanzil.me` and `www.aitanzil.me` (configured on the Cloudflare Worker)
 
 ## Local development
 
@@ -44,11 +44,30 @@ Open http://localhost:3000/.
 - `src/app/` — App Router pages (`page.tsx`, `cv/page.tsx`, `work/[slug]/page.tsx`, `not-found.tsx`, `sitemap.ts`, `robots.ts`)
 - `src/components/` — Shared layout (`Shell.tsx`) and case-study visual helpers (`ProjectVisual.tsx`)
 - `src/data/` — Typed content modules (`profile.ts`, `links.ts`, `caseStudies.ts`, `projects.ts`, `skills.ts`, `education.ts`)
-- `public/` — Static assets (`cv.pdf`, `icon.svg`, `favicon.png`, `images/`, `CNAME`, `.nojekyll`)
+- `public/` — Static assets (`cv.pdf`, `icon.svg`, `favicon.png`, `images/`)
 - `scripts/` — Link checker (`check-links.mjs`) and static test server (`serve-out.mjs`)
 - `tests/` — Vitest unit tests (`tests/unit/`) and Playwright E2E/SEO checks (`tests/e2e/`)
 
-## Deployment
+## Deployment (Cloudflare Workers Static Assets)
 
-- **GitHub Pages**: Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs typecheck, lint, `npm run build`, and deploys `./out`.
-- **Cloudflare Workers Static Assets**: [wrangler.jsonc](./wrangler.jsonc) serves `./out` directly (`npm run build` followed by `npx wrangler deploy`).
+Cloudflare Workers Builds deploys the static export when changes are pushed to the production branch, `main`.
+
+- **Worker:** `portfolio2`
+- **Build command:** `npm ci && npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- **Assets directory:** `./out`
+- **Worker URL:** https://portfolio2.atanzil223028.workers.dev
+- **Custom domains:** https://aitanzil.me and https://www.aitanzil.me
+
+Local preview and manual deployment:
+
+```bash
+npm ci
+npm run build
+npx wrangler dev
+npx wrangler deploy
+```
+
+To attach the production domains, open **Cloudflare dashboard → Workers & Pages → portfolio2 → Settings → Domains & Routes → Add → Custom domain**, then add `aitanzil.me` and `www.aitanzil.me`. Cloudflare creates the DNS records and certificates automatically, and will offer to replace the existing GitHub Pages A records.
+
+To roll back a deployment, open **Workers & Pages → portfolio2 → Deployments → Rollback**.
