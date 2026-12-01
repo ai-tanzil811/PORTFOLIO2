@@ -10,6 +10,9 @@
   --muted: #aebdca;
   --accent: #22d3c5;
   --border: rgba(213, 231, 235, 0.14);
+  --font-manrope: system-ui;
+  --font-syne: system-ui;
+  --font-dm-mono: ui-monospace;
 }
 
 html {
