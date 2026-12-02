@@ -865,6 +865,12 @@ footer .eyebrow {
   padding-bottom: 12px;
 }
 
+.footer-turnstile {
+  margin-top: 28px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .footer-bottom {
   align-items: center;
   border-top: 1px solid rgba(8, 20, 33, 0.35);

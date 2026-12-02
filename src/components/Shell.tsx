@@ -79,6 +79,14 @@ export function Footer() {
         <a className="email" href={links.email}>
           {links.emailLabel}
         </a>
+        <div className="footer-turnstile">
+          <div
+            className="cf-turnstile"
+            data-sitekey="0x4AAAAAAGdJAU7Ur3vVXQIX"
+            data-appearance="always"
+            data-theme="light"
+          />
+        </div>
         <div className="footer-bottom">
           <span>© 2026 Ashraful Islam Tanzil</span>
           <div className="footer-links">
