@@ -18,22 +18,6 @@ export type ArchiveProject = {
 
 export const moreProjects: ArchiveProject[] = [
   {
-    title: "Chest X-ray model comparison",
-    role: "Experiments and model comparison",
-    group: "research",
-    summary:
-      "Compared CNN, Vision Transformer, and medical foundation-model backbones for multi-label thoracic disease classification.",
-    technologies: ["PyTorch", "DenseNet-121", "RAD-DINO", "BioViL-T"],
-    image: {
-      src: "/images/work/chest-xray-distillation.webp",
-      alt: "Chest X-ray knowledge-distillation pipeline with ConvNeXt-Tiny and RAD-DINO teachers, a calibrated student model, and multi-label findings",
-      width: 480,
-      height: 282,
-    },
-    link: links.kaggle,
-    linkLabel: "Kaggle profile",
-  },
-  {
     title: "Nirapod",
     role: "UX research and prototype contributor",
     group: "build",

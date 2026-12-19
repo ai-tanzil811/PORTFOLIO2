@@ -6,18 +6,18 @@ export const profile = {
   availability: "Open to AI/ML Engineer, Research Engineer, and Full-Stack roles.",
   availabilityDetail:
     "Based in Dhaka, Bangladesh. Available for full-time engineering roles and applied research collaborations.",
-  heroEyebrow: "Ashraful Islam Tanzil, AI/ML & Full-Stack Developer",
-  heroTitleLead: "Machine learning systems, biomedical data, and ",
+  heroEyebrow: "Ashraful Islam Tanzil",
+  heroTitleLead: "AI/ML pipelines and ",
   heroTitleAccent: "full-stack software.",
   heroHeadline:
-    "Energy-aware LLM tooling, cross-cohort spatial proteomics, multimodal reliability, and embedded and web products built from research through deployment.",
-  bio: "I design and ship reproducible ML pipelines, Python packages, APIs, dashboards, and hardware prototypes, connecting experimental rigor with working software.",
+    "I explore machine learning problems, run model experiments on Kaggle, and build web applications around them.",
+  bio: "Mostly working in Python, PyTorch, TypeScript, and SQL—going from data prep and training scripts to APIs and clean interfaces.",
   introStatement:
-    "I work across the full distance from a research question to a usable artifact, designing the experiment, building the system, and making the result accessible to others.",
+    "I like taking an idea from a notebook or dataset all the way to a working app, script, or tool.",
   about:
-    "I am a Computer Science and Engineering graduate from United International University, specializing in AI and Data Science. I focus on problems where research and engineering meet: measuring the real resource cost of fine-tuning, making biomedical models transfer across cohorts, and bringing machine learning onto constrained devices.",
+    "I'm a Computer Science and Engineering graduate from United International University (AI & Data Science track). I spend my time exploring ML workflows, running and comparing models on Kaggle, building data pipelines, and developing full-stack web apps.",
   aboutMethod:
-    "My work is guided by reproducible pipelines, honest evaluation, and practical delivery, whether the output is a model, a package, a dataset, or a small device.",
+    "I keep things practical: test ideas carefully, document what actually worked, and ship something usable.",
   principles: [
     "Measure before optimizing",
     "State limitations clearly",

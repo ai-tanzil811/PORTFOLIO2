@@ -103,10 +103,10 @@ export default function HomePage() {
               <img
                 src="/images/profile/portrait.webp"
                 alt="Ashraful Islam Tanzil"
-                width={1500}
-                height={2000}
               />
-              <span>{profile.locationNote}</span>
+              <span>
+                {profile.locationNote}
+              </span>
             </div>
           </div>
         </div>
@@ -172,10 +172,6 @@ export default function HomePage() {
                 <FeaturedCard study={study} key={study.slug} />
               ))}
             </div>
-            <div className="archive-heading">
-              <p className="eyebrow">Project archive</p>
-              <span>Selected software, product, and system-design work</span>
-            </div>
             <ProjectRows projects={buildProjects} />
           </div>
 
@@ -198,10 +194,6 @@ export default function HomePage() {
               {researchCaseStudies.map((study) => (
                 <FeaturedCard study={study} key={study.slug} />
               ))}
-            </div>
-            <div className="archive-heading">
-              <p className="eyebrow">Additional research</p>
-              <span>Medical imaging and model comparison</span>
             </div>
             <ProjectRows projects={researchProjects} />
           </div>
@@ -239,15 +231,6 @@ export default function HomePage() {
           </h2>
         </div>
         <div className="about-content">
-          <div className="about-portrait">
-            <img
-              src="/images/profile/portrait.webp"
-              alt="Ashraful Islam Tanzil at United International University"
-              width={1500}
-              height={2000}
-              loading="lazy"
-            />
-          </div>
           <div>
             <p>{profile.about}</p>
             <p>{profile.aboutMethod}</p>
