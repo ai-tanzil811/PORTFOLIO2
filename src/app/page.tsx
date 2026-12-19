@@ -201,25 +201,37 @@ export default function HomePage() {
       </section>
 
       <section className="credentials-section section-shell" id="education">
-        <div className="credential-column">
-          <p className="eyebrow">Education</p>
-          {education.map((item) => (
-            <article key={item.institution}>
-              <span>{item.period}</span>
-              <h3>{item.institution}</h3>
-              <p>{item.credential}</p>
-              <strong>{item.detail}</strong>
-            </article>
-          ))}
-        </div>
-        <div className="credential-column">
-          <p className="eyebrow">Honours &amp; recognition</p>
-          {recognition.map((item) => (
-            <article key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.detail}</p>
-            </article>
-          ))}
+        <header className="section-header">
+          <div>
+            <p className="eyebrow">Education &amp; recognition</p>
+            <h2>Background and credentials.</h2>
+          </div>
+          <p>
+            Academic achievements and recognition for work in computer science
+            and engineering.
+          </p>
+        </header>
+        <div className="credentials-grid">
+          <div className="credential-column">
+            <h3 className="credential-subtitle">Education</h3>
+            {education.map((item) => (
+              <article key={item.institution}>
+                <span>{item.period}</span>
+                <h4>{item.institution}</h4>
+                <p>{item.credential}</p>
+                <strong>{item.detail}</strong>
+              </article>
+            ))}
+          </div>
+          <div className="credential-column">
+            <h3 className="credential-subtitle">Honors &amp; recognition</h3>
+            {recognition.map((item) => (
+              <article key={item.title}>
+                <h4>{item.title}</h4>
+                <p>{item.detail}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

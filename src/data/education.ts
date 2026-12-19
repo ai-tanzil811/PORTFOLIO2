@@ -32,7 +32,7 @@ export const experience = [
 export const recognition = [
   {
     title: "4x UIU Merit Scholarship",
-    detail: "Merit-based tuition waivers for academic performance.",
+    detail: "Top 3% merit-based tuition waivers (25% and 50%) for academic performance.",
   },
   {
     title: "1st Place, Project Mechanical",
@@ -44,6 +44,6 @@ export const recognition = [
   },
   {
     title: "Open-source artifacts",
-    detail: "Two Python packages plus publicly available dataset and model artifacts.",
+    detail: "Two PyPI packages (green-peft, tanzil), a Kaggle dataset, and Hugging Face surrogate models.",
   },
 ];

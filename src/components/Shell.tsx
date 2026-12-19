@@ -68,6 +68,22 @@ export function Footer() {
     ["Figma", links.figma],
   ] as const;
 
+  // Email state for copy button
+  const [emailCopied, setEmailCopied] = useState(false);
+  const emailAddress = "ahmedtanzil174@gmail.com";
+
+  // Copy email to clipboard
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setEmailCopied(true);
+      // Reset after 2 seconds
+      setTimeout(() => setEmailCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy email:", err);
+    }
+  };
+
   return (
     <footer id="contact">
       <div className="footer-shell">
@@ -76,9 +92,40 @@ export function Footer() {
           <h2>{profile.availability}</h2>
           <p className="footer-availability">{profile.availabilityDetail}</p>
         </div>
-        <a className="email" href={links.email}>
-          {links.emailLabel}
-        </a>
+
+        <div className="email-block">
+          <a
+            className="email"
+            href={`mailto:${emailAddress}`}
+            rel="noopener noreferrer"
+          >
+            {emailAddress}
+          </a>
+          <button
+            className="copy-email-btn"
+            onClick={copyEmail}
+            aria-label={`Copy email address: ${emailAddress}`}
+          >
+            {emailCopied ? "Copied!" : "Copy"}
+          </button>
+        </div>
+
+        {/* Reused social links as pill buttons beneath the email */}
+        <div className="social-pills">
+          {socialLinks.map(([label, url]) => (
+            <a
+              key={label}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-pill"
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+
+        {/* Cloudflare Turnstile widget */}
         <div className="footer-turnstile">
           <div
             className="cf-turnstile"
@@ -87,6 +134,7 @@ export function Footer() {
             data-theme="light"
           />
         </div>
+
         <div className="footer-bottom">
           <span>© 2026 Ashraful Islam Tanzil</span>
           <div className="footer-links">
