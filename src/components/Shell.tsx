@@ -137,13 +137,6 @@ export function Footer() {
 
         <div className="footer-bottom">
           <span>© 2026 Ashraful Islam Tanzil</span>
-          <div className="footer-links">
-            {socialLinks.map(([label, url]) => (
-              <a key={label} href={url} target="_blank" rel="noreferrer">
-                {label}
-              </a>
-            ))}
-          </div>
           <div className="footer-meta">
             <a
               href="https://www.cloudflare.com"
