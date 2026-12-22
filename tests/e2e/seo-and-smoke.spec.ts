@@ -60,7 +60,9 @@ test("homepage loads with SEO, accessibility, and new UI intact", async ({ page 
   expect(person.name).toBe("Ashraful Islam Tanzil");
 
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("h1")).toContainText("Machine learning systems");
+  await expect(page.locator("h1")).toContainText(
+    "AI/ML pipelines and full-stack software.",
+  );
   await expect(page.locator("footer")).toContainText(
     "Open to AI/ML Engineer, Research Engineer, and Full-Stack roles.",
   );

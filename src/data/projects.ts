@@ -1,5 +1,3 @@
-import { links } from "./links";
-
 export type ArchiveProject = {
   title: string;
   role: string;

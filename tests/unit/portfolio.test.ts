@@ -55,7 +55,7 @@ describe("Homepage and Footer UI", () => {
   it("renders concrete hero content without decorative terminal widget", () => {
     render(createElement(HomePage));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Machine learning systems, biomedical data, and full-stack software.",
+      "AI/ML pipelines and full-stack software.",
     );
     expect(screen.queryByPlaceholderText("Type a command...")).not.toBeInTheDocument();
     expect(screen.queryByText(/available@dhaka/i)).not.toBeInTheDocument();
