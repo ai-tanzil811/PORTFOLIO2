@@ -519,7 +519,7 @@ html {
 }
 
 .archive-heading span {
-  color: #4d6069;
+  color: #3b4e57;
   font-size: 0.72rem;
 }
 
@@ -531,16 +531,16 @@ html {
   border-color: rgba(10, 25, 37, 0.2);
 }
 
-.work-section .more-card > p:not(.eyebrow) {
-  color: #4d6069;
+.work-section .more-card > p:not(.eyebrow):not(.tech-list) {
+  color: #3b4e57;
 }
 
 .work-section .more-card > a {
-  color: #11746d;
+  color: #0b5e58;
 }
 
 .work-section .tech-list {
-  color: #4d6069;
+  color: #3b4e57;
 }
 
 .section-header {
@@ -563,7 +563,7 @@ html {
 }
 
 .section-header > p {
-  color: #4d6069;
+  color: #3b4e57;
   font-size: 0.92rem;
   line-height: 1.7;
   max-width: 420px;
@@ -730,7 +730,7 @@ html {
 }
 
 .work-section .eyebrow {
-  color: #11746d;
+  color: #0b5e58;
 }
 
 .card-content h3 {
@@ -743,7 +743,7 @@ html {
 }
 
 .card-content > p:not(.eyebrow) {
-  color: #4d6069;
+  color: #3b4e57;
   font-size: 0.92rem;
   line-height: 1.7;
   margin: 0;
@@ -751,7 +751,7 @@ html {
 
 .role-line {
   border-left: 2px solid #159c91;
-  color: #263c45;
+  color: #3b4e57;
   display: block;
   font-size: 0.76rem;
   font-weight: 700;
@@ -779,7 +779,7 @@ html {
 }
 
 .card-actions > a:hover {
-  color: #11746d;
+  color: #0b5e58;
 }
 
 .tech-list {
@@ -1395,7 +1395,7 @@ figcaption {
 }
 
 .next-case .eyebrow {
-  color: #11746d;
+  color: #0b5e58;
 }
 
 .next-case a {
@@ -1411,7 +1411,7 @@ figcaption {
 }
 
 .next-case a:hover {
-  color: #11746d;
+  color: #0b5e58;
 }
 
 @media (max-width: 900px) {

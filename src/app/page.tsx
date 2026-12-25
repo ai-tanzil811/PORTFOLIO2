@@ -27,7 +27,12 @@ function FeaturedCard({ study }: { study: CaseStudy }) {
         <p>{study.summary}</p>
         <span className="role-line">{roleLine}</span>
         <div className="card-actions">
-          <Link href={`/work/${study.slug}/`}>Read case study</Link>
+          <Link
+            href={`/work/${study.slug}/`}
+            aria-label={`Read ${study.title} case study`}
+          >
+            Read case study
+          </Link>
           <p className="tech-list">{study.technologies.slice(0, 4).join(", ")}</p>
         </div>
       </div>
