@@ -1,0 +1,120 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:aitanzil.me:portfolio:catalog",
+      "displayName": "Ashraful Islam Tanzil — Portfolio Catalog",
+      "type": "application/ai-catalog+json",
+      "description": "Machine-readable portfolio catalog for Ashraful Islam Tanzil (2026 CSE graduate, United International University; AI & Data Science specialization, Software Engineering minor), indexing canonical pages, flagship case studies, unpublished/under-review research summaries, and published Python/ML artifacts.",
+      "version": "1.0.0",
+      "tags": [
+        "portfolio",
+        "ai-ml",
+        "research-engineering",
+        "full-stack",
+        "spatial-proteomics",
+        "green-ai",
+        "tinyml"
+      ],
+      "representativeQueries": [
+        "Who is Ashraful Islam Tanzil and what is his engineering background?",
+        "What flagship AI, ML, and full-stack case studies are on aitanzil.me?",
+        "Where can I find Ashraful Islam Tanzil's CV, PyPI packages, and GitHub repositories?"
+      ],
+      "data": {
+        "name": "Ashraful Islam Tanzil",
+        "role": "AI/ML & Full-Stack Engineer",
+        "location": "Dhaka, Bangladesh",
+        "availability": "Open to AI/ML Engineer, Research Engineer, and Full-Stack roles.",
+        "education": {
+          "institution": "United International University",
+          "degree": "B.Sc. in Computer Science and Engineering",
+          "specialization": "AI & Data Science",
+          "minor": "Software Engineering",
+          "graduated": "2026",
+          "cgpa": "3.60 / 4.00",
+          "honors": "4x UIU Merit Scholarship"
+        },
+        "pages": {
+          "home": "https://aitanzil.me/",
+          "cv": "https://aitanzil.me/cv/",
+          "cvPdf": "https://aitanzil.me/cv.pdf",
+          "llmsTxt": "https://aitanzil.me/llms.txt"
+        },
+        "flagshipCaseStudies": [
+          {
+            "title": "GreenPEFT",
+            "url": "https://aitanzil.me/work/greenpeft/",
+            "status": "Released (live app, PyPI green-peft, Kaggle dataset, Hugging Face model)"
+          },
+          {
+            "title": "COHERE",
+            "url": "https://aitanzil.me/work/cohere/",
+            "status": "Final-year design project; unpublished / under review"
+          },
+          {
+            "title": "Frequency-Aware VLM Reliability",
+            "url": "https://aitanzil.me/work/vlm-hallucination/",
+            "status": "Preliminary May 2026 UIU CSE presentation; unpublished / under review"
+          },
+          {
+            "title": "TinyML Fall-Detection Wearable",
+            "url": "https://aitanzil.me/work/fall-detection-wearable/",
+            "status": "Hardware prototype and caregiver dashboard"
+          },
+          {
+            "title": "Incident Replication Lab",
+            "url": "https://aitanzil.me/work/shwapno-security-lab/",
+            "status": "Closed-environment university security coursework using synthetic data"
+          }
+        ],
+        "profilesAndPackages": {
+          "github": "https://github.com/ai-tanzil811",
+          "huggingFace": "https://huggingface.co/ai-tanzil",
+          "kaggle": "https://www.kaggle.com/ashrafulislamtanzil",
+          "linkedin": "https://www.linkedin.com/in/ai-tanzil/",
+          "pypiProfile": "https://pypi.org/user/aitanzil/",
+          "pypiGreenPeft": "https://pypi.org/project/green-peft/",
+          "pypiTanzil": "https://pypi.org/project/tanzil/"
+        }
+      }
+    },
+    {
+      "identifier": "urn:air:aitanzil.me:portfolio:profile-card",
+      "displayName": "Ashraful Islam Tanzil — Engineer Profile",
+      "type": "application/agent-card+json",
+      "description": "Concise capability, education, and contact card for Ashraful Islam Tanzil.",
+      "version": "1.0.0",
+      "capabilities": [
+        "Python",
+        "PyTorch",
+        "TypeScript",
+        "Next.js",
+        "SQL",
+        "Representation Learning",
+        "Parameter-Efficient Fine-Tuning",
+        "TinyML"
+      ],
+      "tags": [
+        "cv",
+        "resume",
+        "ai-engineer",
+        "ml-engineer",
+        "full-stack"
+      ],
+      "representativeQueries": [
+        "What technical skills and stack does Ashraful Islam Tanzil work with?",
+        "How can recruiters or collaborators contact Ashraful Islam Tanzil?"
+      ],
+      "data": {
+        "name": "Ashraful Islam Tanzil",
+        "email": "ahmedtanzil174@gmail.com",
+        "website": "https://aitanzil.me/",
+        "cv": "https://aitanzil.me/cv/",
+        "cvPdf": "https://aitanzil.me/cv.pdf",
+        "github": "https://github.com/ai-tanzil811",
+        "huggingFace": "https://huggingface.co/ai-tanzil",
+        "pypi": "https://pypi.org/user/aitanzil/"
+      }
+    }
+  ]
+}

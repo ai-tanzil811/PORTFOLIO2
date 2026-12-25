@@ -103,6 +103,9 @@ export default function HomePage() {
               <img
                 src="/images/profile/portrait.webp"
                 alt="Ashraful Islam Tanzil"
+                width={1344}
+                height={756}
+                fetchPriority="high"
               />
               <span>
                 {profile.locationNote}

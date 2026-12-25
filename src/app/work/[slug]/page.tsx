@@ -60,6 +60,7 @@ function FigureBlock({
         width={figure.width}
         height={figure.height}
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
       />
       {figure.caption && <figcaption>{figure.caption}</figcaption>}
     </figure>

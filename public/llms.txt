@@ -1,0 +1,19 @@
+# Ashraful Islam Tanzil
+
+Portfolio and technical documentation of Ashraful Islam Tanzil, a 2026 B.Sc. in Computer Science and Engineering graduate from United International University (AI & Data Science specialization, Software Engineering minor) based in Dhaka, Bangladesh. Open to AI/ML Engineer, Research Engineer, and Full-Stack roles. Research manuscripts remain unpublished or under review, and reported results are presented conservatively with explicit scope and limitations.
+
+## Key Links
+
+- [Portfolio Home](https://aitanzil.me/)
+- [Curriculum Vitae](https://aitanzil.me/cv/)
+- [GitHub](https://github.com/ai-tanzil811)
+- [Hugging Face](https://huggingface.co/ai-tanzil)
+- [PyPI](https://pypi.org/user/aitanzil/)
+
+## Flagship Case Studies
+
+- [GreenPEFT](https://aitanzil.me/work/greenpeft/): Constraint-aware decision-support framework.
+- [COHERE](https://aitanzil.me/work/cohere/): Cross-cohort harmonization for spatial proteomics.
+- [Frequency-Aware VLM Reliability](https://aitanzil.me/work/vlm-hallucination/): Frequency-domain hallucination localization.
+- [TinyML Fall-Detection Wearable](https://aitanzil.me/work/fall-detection-wearable/): ESP32-S3 and Edge Impulse prototype.
+- [Incident Replication Lab](https://aitanzil.me/work/shwapno-security-lab/): Security coursework lab.
